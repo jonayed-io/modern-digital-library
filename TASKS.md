@@ -1,3 +1,18 @@
+# বর্তমান Classroom কাজ — ২৩ নভেম্বর ২০২৬
+
+সর্বশেষ তালিকা: [Teacher demo checklist](docs/TEACHER_DEMO.bn.md)। নিচের পুরোনো পরিকল্পনার unchecked অংশগুলো বৃহত্তর ভবিষ্যৎ পরিকল্পনার রেকর্ড; বর্তমান অ্যাপের সব ফিচার অনুপস্থিত বোঝায় না।
+
+- [x] ইমেইল OTP, Firebase JWT ও UID বজায় রেখে login
+- [x] Cloud বই, upload, pagination, username, live comment/reaction
+- [x] Rating, reading plan/datepicker, report, media, map, offline ML interface
+- [x] GSAP/Tailwind Reading Studio এবং বাস্তব GraphQL server
+- [x] স্থানীয় check/build pipeline এবং GitHub Actions workflow source
+- [x] Real Gemini 3.5 Flash-Lite বাংলা উত্তর hosted acceptance পাস
+- [ ] SAP Crystal Reports-এর বাধ্যতামূলকতা সম্পর্কে ব্যবহারকারীর উত্তর
+- [ ] নতুন APK ফোনে install করে GPS/media/WebView/share যাচাই
+
+## আগের পরিকল্পনা ও ইতিহাস
+
 # Tasks
 
 ## পরিকল্পনা

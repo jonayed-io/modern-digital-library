@@ -1,7 +1,8 @@
 # Modern Digital Library Android App
 
-বর্তমান অবস্থা: development অনুমোদিত এবং authentication/backend foundation-এর কাজ চলছে।
-Backend TypeScript build, ৩টি unit এবং ৭টি Auth/Firestore emulator পরীক্ষা পাস। Cloud deployment ও APK এখনো হয়নি।
+বর্তমান সংস্করণ: Android classroom demo v0.4.0। Firebase JWT login, ইমেইল OTP ও Supabase private cloud storage চালু। পুরোনো APK ও কোড সংরক্ষিত।
+
+ম্যামের তালিকার বর্তমান অবস্থা ও ফোনে প্রদর্শনের ধাপ: [Feature checklist](docs/TEACHER_DEMO.bn.md)। SAP Crystal Reports আলাদা অসম্পূর্ণ শর্ত; PDF export-কে Crystal Reports বলা হয়নি। বাস্তব Android-এ নতুন media, GPS, WebView ও PDF share যাচাই ব্যবহারকারীর ফোনে করতে হবে।
 
 - [সম্পূর্ণ পরিকল্পনা](docs/PROJECT_PLAN.bn.md)
 - [কাজের অগ্রগতি](PROJECT_PROGRESS.md)

@@ -96,3 +96,10 @@ New email-otp-session Edge Function deployed. Real hosted fixture tests passed: 
 Flutter uses a separate in-memory OTP Auth client with AuthFlowType.implicit for direct numeric OTP (no PKCE redirect/storage), then exchanges the verified session for Firebase signInWithCustomToken. Main library client, data security and prior Firebase identities unchanged. Native sessions remain logged in after APK update; logout is needed to inspect the new OTP entry screen. Previous password/link methods preserved in legacy backend but no longer shown in the new login UI.
 
 Local checks: 13 backend/security tests and 3 Flutter tests passed; analyzer no issues. Final APK v0.3.0+3 built; Android signature matches existing APK, minimum API 24. Firebase service key and Supabase server-key bundle scans passed. Delivery file: artifacts/releases/Modern-Digital-Library-v0.3.0-Email-OTP.apk, SHA256 beside it. Existing v0.2.0 APK preserved. User must still install this update and enter an OTP on Android to complete native-device acceptance. No emulator requested.
+
+
+## ২৩ নভেম্বর ২০২৬ রাত — Classroom v0.4.0
+
+Resume point: all currently requested classroom features implemented and checked except literal SAP Crystal Reports, which needs teacher clarification/Windows runtime. Numeric email OTP remains; no phone OTP. APK v0.4.0 built and verified with previous signing certificate. Native update acceptance pending on user's own phone. Detailed 22-item mapping: docs/TEACHER_DEMO.bn.md; evidence: docs/TEST_EVIDENCE.md. Real AI/GraphQL/GSAP Studio/rating/plans tests passed, local build pipeline passed. No GitHub-hosted CI run claimed. Existing code/APKs preserved; backup helper creates source-only ZIP.
+
+Next action: install artifacts/releases/Modern-Digital-Library-v0.4.0-Classroom.apk over old version; open catalog → top Reading Space icon; test media/map/Studio/report share. Resolve whether PDF is accepted instead of Crystal Reports. Do not replace project or restart development.

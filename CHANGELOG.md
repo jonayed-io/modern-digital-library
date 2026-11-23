@@ -35,3 +35,8 @@
 - Existing code/config/source preserved with backups; credential provisioning and cross-provider session limitations documented.
 
 Firebase server credential downloaded by user, project/type checked and saved owner-only in ignored .local/secrets; secret env file prepared for Supabase server secret storage. No credential contents printed, committed, bundled or uploaded yet.
+
+
+## 0.4.0 — 2026-11-23
+
+Added live stars, private date-based reading plans, embedded DB-sourced audio/video, map/GPS screen, trained offline topic classifier, scoped PDF report, bundled GSAP/Tailwind Reading Studio, authenticated standard GraphQL and real server-side Gemini reading assistant. Refreshed Material3 green/gold interface. Added actual Git history and checked local Android build pipeline plus GitHub Actions workflow source. Preserved numeric email OTP and prior Firebase UIDs. SAP Crystal Reports remains unimplemented; native phone acceptance pending.

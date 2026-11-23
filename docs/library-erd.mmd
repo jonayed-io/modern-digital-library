@@ -56,3 +56,27 @@ erDiagram
       string bucket_id
       string name "uid/random-file.extension"
     }
+    FIREBASE_USER ||--o{ LIBRARY_RATING : rates
+    LIBRARY_BOOK ||--o{ LIBRARY_RATING : receives
+    FIREBASE_USER ||--o{ LIBRARY_READING_PLAN : plans
+    LIBRARY_BOOK ||--o{ LIBRARY_READING_PLAN : schedules
+    LIBRARY_RATING {
+      uuid book_id PK,FK
+      string uid PK
+      int stars "1 to 5"
+      datetime updated_at
+    }
+    LIBRARY_READING_PLAN {
+      uuid id PK
+      string uid
+      uuid book_id FK
+      date target_date
+      boolean completed
+    }
+    LIBRARY_MEDIA {
+      uuid id PK
+      string title
+      string kind "audio or video"
+      string source_url
+      string credit
+    }
