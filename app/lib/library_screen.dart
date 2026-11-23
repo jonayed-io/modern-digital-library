@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'core/supabase_data.dart';
+import 'core/design.dart';
+import 'showcase_screen.dart';
 
 const categories = [
   'General',
@@ -48,6 +50,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
     appBar: AppBar(
       title: const Text('বইয়ের লাইব্রেরি'),
       actions: [
+        IconButton(
+          tooltip: 'Reading Space',
+          icon: const Icon(Icons.dashboard_rounded),
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const FeatureHub()),
+          ),
+        ),
         IconButton(
           tooltip: 'Refresh',
           onPressed: () => setState(reload),
@@ -164,9 +174,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                 margin: const EdgeInsets.only(bottom: 12),
                                 child: ListTile(
                                   contentPadding: const EdgeInsets.all(16),
-                                  leading: const Icon(
-                                    Icons.menu_book,
-                                    size: 38,
+                                  leading: BookCover(
+                                    title: b['title'],
+                                    category: b['category'],
                                   ),
                                   title: Text(
                                     b['title'],
@@ -372,10 +382,12 @@ class _BookScreenState extends State<BookScreen> {
                       ),
                   ],
                 ),
+                RatingPanel(book: b),
               ],
             );
           },
         ),
+        BookSchedule(bookId: widget.book['id']),
         const Divider(),
         Text('আলোচনা', style: Theme.of(context).textTheme.titleLarge),
         StreamBuilder<List<Map<String, dynamic>>>(
@@ -488,6 +500,7 @@ class _UploadBookScreenState extends State<UploadBookScreen> {
   final author = TextEditingController();
   final description = TextEditingController();
   String category = categories.first;
+  String documentType = 'pdf';
   PlatformFile? file;
   PlatformFile? image;
   String? error;
@@ -506,7 +519,7 @@ class _UploadBookScreenState extends State<UploadBookScreen> {
         type: FileType.custom,
         allowedExtensions: isImage
             ? ['jpg', 'jpeg', 'png', 'webp']
-            : ['pdf', 'epub'],
+            : [documentType],
       );
       if (picked == null || !mounted) return;
       final f = picked.files.single;
@@ -626,6 +639,21 @@ class _UploadBookScreenState extends State<UploadBookScreen> {
                 .map((c) => DropdownMenuItem(value: c, child: Text(c)))
                 .toList(),
             onChanged: busy ? null : (v) => setState(() => category = v!),
+          ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<String>(
+            initialValue: documentType,
+            decoration: const InputDecoration(labelText: 'বইয়ের ফাইলের ধরন'),
+            items: const [
+              DropdownMenuItem(value: 'pdf', child: Text('PDF')),
+              DropdownMenuItem(value: 'epub', child: Text('EPUB')),
+            ],
+            onChanged: busy
+                ? null
+                : (v) => setState(() {
+                    documentType = v!;
+                    file = null;
+                  }),
           ),
           const SizedBox(height: 16),
           TextFormField(

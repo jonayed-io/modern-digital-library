@@ -8,6 +8,7 @@ import 'core/backend.dart';
 import 'library_screen.dart';
 import 'core/email_otp.dart';
 import 'email_otp_form.dart';
+import 'core/design.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,10 +29,8 @@ class LibraryApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     title: 'Modern Digital Library',
     debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff246859)),
-      useMaterial3: true,
-    ),
+    theme: LibraryDesign.theme(),
+    themeMode: ThemeMode.light,
     darkTheme: ThemeData(
       colorScheme: ColorScheme.fromSeed(
         seedColor: const Color(0xff246859),
@@ -172,7 +171,10 @@ class _AccountScreenState extends State<AccountScreen> {
           child: ListView(
             padding: const EdgeInsets.all(24),
             children: [
-              const Icon(Icons.auto_stories_rounded, size: 64),
+              const ReadingHero(
+                title: 'আপনার বইয়ের\nনিজস্ব ঠিকানা।',
+                subtitle: 'পড়ুন, শিখুন, সবার সঙ্গে আলোচনা করুন।',
+              ),
               const SizedBox(height: 24),
               Text(
                 user == null ? 'ইমেইল দিয়ে প্রবেশ করুন' : 'আপনার অ্যাকাউন্ট',

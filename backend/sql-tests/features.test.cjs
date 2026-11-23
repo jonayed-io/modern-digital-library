@@ -13,7 +13,7 @@ before(async () => {
  alter table storage.objects enable row level security; grant usage on schema storage to authenticated;
  grant select,insert on storage.objects to authenticated;
  create publication supabase_realtime;`);
- for (const name of ['202611090001_library_foundation.sql','202611220001_library_demo_features.sql'])
+ for (const name of ['202611090001_library_foundation.sql','202611220001_library_demo_features.sql','202611230002_showcase_features.sql'])
    await db.exec(fs.readFileSync('../../supabase/migrations/'+name,'utf8'));
 });
 after(async()=>db?.close());
@@ -47,4 +47,20 @@ test('real migration enforces storage ownership, published pagination, comment p
  await assert.rejects(user('unverified',()=>rpc('library_list_books',[0,null,'']),false),{code:'42501'});
  await user('bob',()=>rpc('library_set_book_reaction',[ids[0],1]));
  assert.equal((await user('alice',()=>db.query('select likes from library_books where id=$1',[ids[0]]))).rows[0].likes,1);
+});
+
+test('ratings are idempotent, plans stay private, reports are scoped and AI is rate limited',async()=>{
+ const book=(await db.query("select id from library_books where status='published' limit 1")).rows[0].id;
+ await user('alice',()=>rpc('library_rate_book',[book,5]));
+ await user('alice',()=>rpc('library_rate_book',[book,5]));
+ await user('bob',()=>rpc('library_rate_book',[book,3]));
+ assert.deepEqual((await user('alice',()=>rpc('library_rate_book',[book,2]))).rows[0].result,{sum:5,count:2});
+ await assert.rejects(user('bob',()=>rpc('library_rate_book',[book,6])),{code:'22023'});
+ await user('alice',()=>rpc('library_save_reading_plan',[book,'2030-01-01',true]));
+ assert.equal((await user('bob',()=>db.query('select * from library_reading_plans'))).rows.length,0);
+ const summary=(await user('alice',()=>rpc('library_reading_summary'))).rows[0].result;
+ assert.equal(summary.completed,1);assert.equal(summary.ratings,1);assert.equal(summary.books,7);
+ assert.equal((await user('alice',()=>db.query('select * from library_media'))).rows.length,2);
+ for(let i=0;i<3;i++)await user('alice',()=>rpc('library_ai_quota'));
+ await assert.rejects(user('alice',()=>rpc('library_ai_quota')),{code:'P0001'});
 });

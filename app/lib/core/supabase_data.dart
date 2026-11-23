@@ -24,9 +24,7 @@ class LibraryData {
     final user = auth.currentUser!;
     final token = await user.getIdTokenResult(true);
     if (token.claims?['role'] != 'authenticated') {
-      final result = await client.functions.invoke(
-        'enroll-account',
-      );
+      final result = await client.functions.invoke('enroll-account');
       if (result.status != 200) throw StateError('Account setup failed.');
       await user.getIdToken(true);
     }
@@ -108,4 +106,45 @@ class LibraryData {
 
   Future<String> signedUrl(String bucket, String path) =>
       client.storage.from(bucket).createSignedUrl(path, 300);
+
+  Future<void> rate(String bookId, int stars) async {
+    await client.rpc(
+      'library_rate_book',
+      params: {'p_book_id': bookId, 'p_stars': stars},
+    );
+  }
+
+  Future<int> myRating(String bookId) async {
+    final row = await client
+        .from('library_ratings')
+        .select('stars')
+        .eq('book_id', bookId)
+        .eq('uid', FirebaseAuth.instance.currentUser!.uid)
+        .maybeSingle();
+    return row?['stars'] as int? ?? 0;
+  }
+
+  Future<Map<String, dynamic>> summary() async =>
+      Map<String, dynamic>.from(await client.rpc('library_reading_summary'));
+  Future<List<Map<String, dynamic>>> media() async =>
+      await client.from('library_media').select().order('title');
+  Future<List<Map<String, dynamic>>> plans() async => await client
+      .from('library_reading_plans')
+      .select('*,library_books(title)')
+      .order('target_date');
+  Future<Map<String, dynamic>?> plan(String bookId) async => client
+      .from('library_reading_plans')
+      .select()
+      .eq('book_id', bookId)
+      .maybeSingle();
+  Future<void> savePlan(String bookId, DateTime date, bool completed) async {
+    await client.rpc(
+      'library_save_reading_plan',
+      params: {
+        'p_book_id': bookId,
+        'p_target_date': date.toIso8601String().split('T').first,
+        'p_completed': completed,
+      },
+    );
+  }
 }

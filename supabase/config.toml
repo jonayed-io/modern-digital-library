@@ -30,3 +30,9 @@ verify_jwt = false
 [functions.email-otp-session]
 # The handler verifies the Supabase session using the trusted Auth user API.
 verify_jwt = false
+
+[functions.library-graphql]
+verify_jwt = false
+
+[functions.reading-assistant]
+verify_jwt = false

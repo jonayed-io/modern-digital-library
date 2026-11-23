@@ -29,3 +29,6 @@ web-demo/dist/
 web-demo/.env*
 !web-demo/.env.example
 
+
+.DS_Store
+supabase/.temp/
