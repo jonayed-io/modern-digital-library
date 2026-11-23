@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="930" viewBox="0 0 1430 930">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="none" stroke="#246859"/></marker></defs>
+<rect width="1430" height="930" fill="#f5f9f7"/>
+<text x="40" y="42" font-family="sans-serif" font-size="26" font-weight="bold" fill="#153f35">Modern Digital Library ERD and JWT Session</text>
+<text x="40" y="67" font-family="sans-serif" font-size="14" fill="#405a52">Dashed links represent Firebase identity references; solid links represent library relationships.</text>
+<path d="M430 140 L520 140" fill="none" stroke="#246859" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="479" y="132" font-family="sans-serif" font-size="13" fill="#246859">JWT</text>
+<path d="M910 140 L1000 140" fill="none" stroke="#246859" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="959" y="132" font-family="sans-serif" font-size="13" fill="#246859">UID</text>
+<path d="M235 245 L235 390" fill="none" stroke="#246859" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="239" y="309" font-family="sans-serif" font-size="13" fill="#246859">owns</text>
+<path d="M430 460 L520 460" fill="none" stroke="#246859" stroke-width="2" marker-end="url(#a)" />
+<text x="479" y="452" font-family="sans-serif" font-size="13" fill="#246859">files</text>
+<path d="M715 245 L715 350" fill="none" stroke="#246859" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="719" y="289" font-family="sans-serif" font-size="13" fill="#246859">authorizes</text>
+<path d="M1195 245 L1195 390" fill="none" stroke="#246859" stroke-width="2" marker-end="url(#a)" />
+<text x="1199" y="309" font-family="sans-serif" font-size="13" fill="#246859">writes</text>
+<path d="M910 460 L1000 460" fill="none" stroke="#246859" stroke-width="2" marker-end="url(#a)" />
+<text x="959" y="452" font-family="sans-serif" font-size="13" fill="#246859">comments</text>
+<path d="M715 565 L715 690" fill="none" stroke="#246859" stroke-width="2" marker-end="url(#a)" />
+<text x="719" y="619" font-family="sans-serif" font-size="13" fill="#246859">reactions</text>
+<path d="M520 535 L235 690" fill="none" stroke="#246859" stroke-width="2" marker-end="url(#a)" />
+<text x="381" y="604" font-family="sans-serif" font-size="13" fill="#246859">notes</text>
+<rect x="40" y="90" width="390" height="149" rx="12" fill="white" stroke="#a0beb2"/>
+<rect x="40" y="90" width="390" height="42" rx="12" fill="#246859"/>
+<text x="56" y="118" fill="white" font-family="sans-serif" font-size="19" font-weight="bold">Firebase User</text>
+<text x="56" y="159" font-family="sans-serif" font-size="15" fill="#153f35">uid (PK)</text>
+<text x="56" y="187" font-family="sans-serif" font-size="15" fill="#153f35">email, email_verified</text>
+<text x="56" y="215" font-family="sans-serif" font-size="15" fill="#153f35">signed JWT / refresh session</text>
+<rect x="520" y="90" width="390" height="149" rx="12" fill="white" stroke="#a0beb2"/>
+<rect x="520" y="90" width="390" height="42" rx="12" fill="#246859"/>
+<text x="536" y="118" fill="white" font-family="sans-serif" font-size="19" font-weight="bold">Account Access</text>
+<text x="536" y="159" font-family="sans-serif" font-size="15" fill="#153f35">uid (PK)</text>
+<text x="536" y="187" font-family="sans-serif" font-size="15" fill="#153f35">disabled</text>
+<text x="536" y="215" font-family="sans-serif" font-size="15" fill="#153f35">revoke_before (auth_time cutoff)</text>
+<rect x="1000" y="90" width="390" height="149" rx="12" fill="white" stroke="#a0beb2"/>
+<rect x="1000" y="90" width="390" height="42" rx="12" fill="#246859"/>
+<text x="1016" y="118" fill="white" font-family="sans-serif" font-size="19" font-weight="bold">Library Profile</text>
+<text x="1016" y="159" font-family="sans-serif" font-size="15" fill="#153f35">uid (PK)</text>
+<text x="1016" y="187" font-family="sans-serif" font-size="15" fill="#153f35">username (UNIQUE)</text>
+<text x="1016" y="215" font-family="sans-serif" font-size="15" fill="#153f35">display_name</text>
+<rect x="40" y="390" width="390" height="149" rx="12" fill="white" stroke="#a0beb2"/>
+<rect x="40" y="390" width="390" height="42" rx="12" fill="#246859"/>
+<text x="56" y="418" fill="white" font-family="sans-serif" font-size="19" font-weight="bold">Cloud Storage Object</text>
+<text x="56" y="459" font-family="sans-serif" font-size="15" fill="#153f35">bucket_id, name</text>
+<text x="56" y="487" font-family="sans-serif" font-size="15" fill="#153f35">owner UID folder / immutable file</text>
+<text x="56" y="515" font-family="sans-serif" font-size="15" fill="#153f35">private PDF, EPUB, cover image</text>
+<rect x="520" y="350" width="390" height="177" rx="12" fill="white" stroke="#a0beb2"/>
+<rect x="520" y="350" width="390" height="42" rx="12" fill="#246859"/>
+<text x="536" y="378" fill="white" font-family="sans-serif" font-size="19" font-weight="bold">Library Book</text>
+<text x="536" y="419" font-family="sans-serif" font-size="15" fill="#153f35">id (UUID PK), owner_uid</text>
+<text x="536" y="447" font-family="sans-serif" font-size="15" fill="#153f35">title, author, category, description</text>
+<text x="536" y="475" font-family="sans-serif" font-size="15" fill="#153f35">file_path, cover_path</text>
+<text x="536" y="503" font-family="sans-serif" font-size="15" fill="#153f35">status, likes, dislikes, created_at</text>
+<rect x="1000" y="390" width="390" height="149" rx="12" fill="white" stroke="#a0beb2"/>
+<rect x="1000" y="390" width="390" height="42" rx="12" fill="#246859"/>
+<text x="1016" y="418" fill="white" font-family="sans-serif" font-size="19" font-weight="bold">Comment and Reply</text>
+<text x="1016" y="459" font-family="sans-serif" font-size="15" fill="#153f35">id (PK), book_id (FK)</text>
+<text x="1016" y="487" font-family="sans-serif" font-size="15" fill="#153f35">uid (FK), parent_id (FK)</text>
+<text x="1016" y="515" font-family="sans-serif" font-size="15" fill="#153f35">body, created_at</text>
+<rect x="40" y="690" width="390" height="121" rx="12" fill="white" stroke="#a0beb2"/>
+<rect x="40" y="690" width="390" height="42" rx="12" fill="#246859"/>
+<text x="56" y="718" fill="white" font-family="sans-serif" font-size="19" font-weight="bold">Private Note</text>
+<text x="56" y="759" font-family="sans-serif" font-size="15" fill="#153f35">id (PK), uid</text>
+<text x="56" y="787" font-family="sans-serif" font-size="15" fill="#153f35">book_id (FK), body</text>
+<rect x="520" y="690" width="390" height="149" rx="12" fill="white" stroke="#a0beb2"/>
+<rect x="520" y="690" width="390" height="42" rx="12" fill="#246859"/>
+<text x="536" y="718" fill="white" font-family="sans-serif" font-size="19" font-weight="bold">Reaction</text>
+<text x="536" y="759" font-family="sans-serif" font-size="15" fill="#153f35">book_id + uid (composite PK)</text>
+<text x="536" y="787" font-family="sans-serif" font-size="15" fill="#153f35">value = 1 or -1</text>
+<text x="536" y="815" font-family="sans-serif" font-size="15" fill="#153f35">one reaction per book and user</text>
+<text x="1000" y="760" font-family="sans-serif" font-size="16" fill="#153f35">REST API + row level security</text><text x="1000" y="790" font-family="sans-serif" font-size="14" fill="#405a52">Verified Firebase JWT required.</text><text x="1000" y="818" font-family="sans-serif" font-size="14" fill="#405a52">Realtime: book counts and comments.</text><text x="1000" y="846" font-family="sans-serif" font-size="14" fill="#405a52">Storage: short lived signed download URLs.</text></svg>

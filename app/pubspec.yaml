@@ -1,0 +1,23 @@
+name: modern_digital_library
+description: Private and secure digital library for Android.
+publish_to: none
+version: 0.3.0+3
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^4.0.0
+  firebase_auth: ^6.0.0
+  cloud_firestore: ^6.0.0
+  cloud_functions: ^6.0.0
+  firebase_app_check: ^0.4.0
+  supabase_flutter: ^2.18.3
+  file_picker: ^10.3.10
+  url_launcher: ^6.3.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true

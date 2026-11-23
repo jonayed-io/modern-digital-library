@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function active() {
+      let state = /databases/$(database)/documents/accountAccess/$(request.auth.uid);
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(state)
+        && get(state).data.disabled == false
+        && request.auth.token.auth_time > get(state).data.revokeBefore;
+    }
+    function owner(uid) { return active() && request.auth.uid == uid; }
+    match /publicProfiles/{uid} { allow read: if active(); }
+    match /books/{bookId} {
+      allow read: if active() && resource.data.status == 'published';
+      match /reactions/{uid} { allow read: if owner(uid); }
+    }
+    match /privateUsers/{uid} {
+      allow read: if owner(uid);
+      match /notifications/{id} { allow read: if owner(uid); }
+    }
+    // All writes currently go through validated backend services.
+    // Private reader data rules will be added with its actual data model.
+    match /{path=**} { allow read, write: if false; }
+  }
+}

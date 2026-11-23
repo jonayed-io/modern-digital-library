@@ -1,0 +1,11 @@
+{
+  "name": "library-postgres-security-tests",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test.cjs features.test.cjs bootstrap.test.mjs email-otp.test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "deno": "2.9.6"
+  }
+}

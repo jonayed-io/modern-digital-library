@@ -1,0 +1,7 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Uploads remain closed until quarantine/validation is implemented and tested.
+    match /{path=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "library-cloud-deployment-tools",
+  "private": true,
+  "devDependencies": {
+    "supabase": "3.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2"
+  }
+}

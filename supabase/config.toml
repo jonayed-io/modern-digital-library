@@ -1,0 +1,32 @@
+project_id = "modern-digital-library"
+
+[auth.email]
+enable_confirmations = true
+max_frequency = "60s"
+otp_length = 6
+otp_expiry = 600
+
+[auth.email.template.magic_link]
+subject = "Modern Digital Library Login OTP"
+content_path = "./supabase/templates/email-otp.html"
+
+[auth.email.template.confirmation]
+subject = "Modern Digital Library Verification OTP"
+content_path = "./supabase/templates/email-otp.html"
+
+[auth.third_party.firebase]
+enabled = true
+project_id = "modern-digital-library"
+
+[functions.bootstrap-account]
+# Supabase's legacy JWT verifier doesn't verify Firebase tokens.
+# The handler explicitly verifies Firebase signature/revocation AND App Check.
+verify_jwt = false
+
+[functions.enroll-account]
+# Firebase Admin verifies signature, project, expiry, revocation and email.
+verify_jwt = false
+
+[functions.email-otp-session]
+# The handler verifies the Supabase session using the trusted Auth user API.
+verify_jwt = false

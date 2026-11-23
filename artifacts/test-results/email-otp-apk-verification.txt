@@ -1,0 +1,6 @@
+Version: 0.3.0 (3)
+Build: PASS
+Debug certificate signature verified
+Minimum Android: API 24
+Server Firebase / Supabase credential scan: PASS
+SHA256: d5013ceea9fee4a91c9e0f4c7acf13e1716f372c30188a2d8330d71e2140d72d

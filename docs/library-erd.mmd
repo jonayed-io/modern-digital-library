@@ -1,0 +1,58 @@
+erDiagram
+    FIREBASE_USER ||--o| LIBRARY_PROFILE : chooses
+    FIREBASE_USER ||--|| ACCOUNT_ACCESS : authorizes
+    LIBRARY_PROFILE ||--o{ LIBRARY_BOOK : uploads
+    LIBRARY_PROFILE ||--o{ LIBRARY_COMMENT : writes
+    LIBRARY_BOOK ||--o{ LIBRARY_COMMENT : contains
+    LIBRARY_COMMENT ||--o{ LIBRARY_COMMENT : replies
+    FIREBASE_USER ||--o{ LIBRARY_REACTION : reacts
+    LIBRARY_BOOK ||--o{ LIBRARY_REACTION : receives
+    LIBRARY_BOOK }o--o| STORAGE_OBJECT : references
+    FIREBASE_USER {
+      string uid PK
+      string email
+      boolean email_verified
+      string JWT "signed ID token, expires, refresh via Firebase SDK"
+    }
+    ACCOUNT_ACCESS {
+      string uid PK
+      boolean disabled
+      bigint revoke_before "reject auth_time at or before cutoff"
+    }
+    LIBRARY_PROFILE {
+      string uid PK
+      string username UK
+      string display_name
+    }
+    LIBRARY_BOOK {
+      uuid id PK
+      string owner_uid
+      string title
+      string author
+      string category
+      string description
+      string status
+      string file_path
+      string cover_path
+      int likes
+      int dislikes
+      timestamp created_at
+    }
+    LIBRARY_COMMENT {
+      uuid id PK
+      uuid book_id FK
+      string uid FK
+      uuid parent_id FK
+      string body
+      timestamp created_at
+    }
+    LIBRARY_REACTION {
+      uuid book_id PK,FK
+      string uid PK
+      int value "1=like, -1=dislike; unique per book/user"
+    }
+    STORAGE_OBJECT {
+      uuid id PK
+      string bucket_id
+      string name "uid/random-file.extension"
+    }

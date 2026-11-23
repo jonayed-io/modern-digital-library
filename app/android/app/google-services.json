@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "330963574269",
+    "project_id": "modern-digital-library",
+    "storage_bucket": "modern-digital-library.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:330963574269:android:ae2715175280c429764d94",
+        "android_client_info": {
+          "package_name": "dev.modernlibrary.modern_digital_library"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "330963574269-ch5tvk4ggmjprmttb5d3gn3l2dnmf52e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "dev.modernlibrary.modern_digital_library",
+            "certificate_hash": "78f80180d32a623c50928dc50c1f11e32250cb4e"
+          }
+        },
+        {
+          "client_id": "330963574269-vuo41k63g36olieba6f31nem39pini8g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBagUvGDz63cfLBwix5Sob85w7Cm-kWxUw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "330963574269-vuo41k63g36olieba6f31nem39pini8g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

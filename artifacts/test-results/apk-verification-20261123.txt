@@ -1,0 +1,7 @@
+Build: PASS
+Version: 0.2.0 (2)
+Minimum Android: 7 (API 24)
+ABIs: arm64-v8a, armeabi-v7a, x86_64
+Debug signature: verified with apksigner
+Server credential bundle scan: PASS
+SHA256: e033e40e0a7a0145a59e3ed45d7f46d48cb691f119902468dbba90582980be29
