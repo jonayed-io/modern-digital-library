@@ -13,7 +13,7 @@ before(async () => {
  alter table storage.objects enable row level security; grant usage on schema storage to authenticated;
  grant select,insert on storage.objects to authenticated;
  create publication supabase_realtime;`);
- for (const name of ['202611090001_library_foundation.sql','202611220001_library_demo_features.sql','202611230002_showcase_features.sql'])
+ for (const name of ['202611090001_library_foundation.sql','202611220001_library_demo_features.sql','202611230002_showcase_features.sql','202611250001_library_learning_media.sql'])
    await db.exec(fs.readFileSync('../../supabase/migrations/'+name,'utf8'));
 });
 after(async()=>db?.close());
@@ -60,7 +60,16 @@ test('ratings are idempotent, plans stay private, reports are scoped and AI is r
  assert.equal((await user('bob',()=>db.query('select * from library_reading_plans'))).rows.length,0);
  const summary=(await user('alice',()=>rpc('library_reading_summary'))).rows[0].result;
  assert.equal(summary.completed,1);assert.equal(summary.ratings,1);assert.equal(summary.books,7);
- assert.equal((await user('alice',()=>db.query('select * from library_media'))).rows.length,2);
+ assert.equal((await user('alice',()=>db.query('select * from library_media'))).rows.length,6);
  for(let i=0;i<3;i++)await user('alice',()=>rpc('library_ai_quota'));
  await assert.rejects(user('alice',()=>rpc('library_ai_quota')),{code:'P0001'});
+});
+
+test('library media migration is idempotent, relevant, verified-read and admin-write only',async()=>{
+ await db.exec(fs.readFileSync('../../supabase/migrations/202611250001_library_learning_media.sql','utf8'));
+ const rows=(await user('alice',()=>db.query('select * from library_media'))).rows;
+ assert.equal(rows.length,6);assert.equal(rows.filter(r=>r.kind==='video').length,3);
+ assert.ok(rows.every(r=>r.source_url.includes('/library-learning-media/v1/')));
+ assert.equal((await user('alice',()=>db.query('select * from library_media'),false)).rows.length,0);
+ await assert.rejects(user('alice',()=>db.query("insert into library_media(title,kind,source_url,credit) values('forged','audio','https://example.invalid/a.mp3','test')")));
 });

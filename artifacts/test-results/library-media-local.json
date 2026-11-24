@@ -1,0 +1,38 @@
+[
+  {
+    "file": "reading-habit-bn-v1.mp4",
+    "duration": "00:00:55.85",
+    "peak_db": -3,
+    "bytes": 911406
+  },
+  {
+    "file": "upload-book-bn-v1.mp4",
+    "duration": "00:00:54.83",
+    "peak_db": -2.1,
+    "bytes": 865110
+  },
+  {
+    "file": "discussion-rating-bn-v1.mp4",
+    "duration": "00:00:53.04",
+    "peak_db": -2.7,
+    "bytes": 867592
+  },
+  {
+    "file": "library-welcome-bn-v1.mp3",
+    "duration": "00:00:36.39",
+    "peak_db": -4.1,
+    "bytes": 437020
+  },
+  {
+    "file": "window-seat-story-bn-v1.mp3",
+    "duration": "00:00:41.90",
+    "peak_db": -3.9,
+    "bytes": 503162
+  },
+  {
+    "file": "reading-reflection-bn-v1.mp3",
+    "duration": "00:00:42.00",
+    "peak_db": -3.8,
+    "bytes": 504416
+  }
+]

@@ -34,7 +34,7 @@
 3. Catalog search, category, next page দেখান। নিজের অনুমতিযুক্ত PDF ও cover দিয়ে বই প্রকাশ করুন। নতুন বই অন্য verified account-ও দেখতে পাবে।
 4. একই বই দুই ফোন/দুই account-এ খুলে comment, like/dislike ও rating বদলে live update দেখান।
 5. বইয়ে পড়ার তারিখ দিন; Reading Space → পরিকল্পনা ও রিপোর্ট খুলুন। PDF share/export দেখান।
-6. Reading Space → ভিডিও/অডিও play করুন; মানচিত্রে Location অনুমতি দিন; বিষয় অনুমানে biology/chemistry বা প্রযুক্তি লিখুন।
+6. Reading Space → লাইব্রেরি-সম্পর্কিত বাংলা ভিডিও/অডিও play করুন; মানচিত্রে Location অনুমতি দিন; বিষয় অনুমানে biology/chemistry বা প্রযুক্তি লিখুন।
 7. Reading Studio-তে animation, report count; GraphQL catalog এবং AI-কে ছোট পড়াশোনার প্রশ্ন করুন।
 
 নেটওয়ার্ক দরকার: login, catalog, cloud files, live updates, map, media, AI। বিষয় অনুমানের model ফোনেই চলে। Sample বইগুলো original demonstration PDF, আসল বাণিজ্যিক বই নয়। নিজের বই দিলে সেই ফাইল খোলে।
@@ -44,3 +44,10 @@
 এটি classroom debug APK, store release নয়। PDF/EPUB external reader দিয়ে খোলে; পূর্ণ in-app reader/offline library এখনো নেই। ML ছোট শিক্ষামূলক classifier। AI পুরো PDF পড়েছে এমন দাবি করে না, প্রথম ছয়টি catalog item-এর metadata পায়; free provider quota/availability প্রযোজ্য। নতুন native media/GPS/share/WebView-এর চূড়ান্ত গ্রহণযোগ্যতা ফোনে install-এর পরে নিশ্চিত করতে হবে।
 
 SAP Crystal runtime Windows-ভিত্তিক পৃথক পরিবেশ চায়; বর্তমান Mac/Flutter/free stack-এ সেটি চালু নেই। PDF বিকল্প গ্রহণযোগ্য কি না ম্যামের সিদ্ধান্ত প্রয়োজন।
+
+
+## ২৫ নভেম্বর: বিষয়সংশ্লিষ্ট বাংলা মিডিয়া
+
+পুরোনো Butterfly ও SoundHelix নমুনা ছয়টি নিজস্ব library-learning media দিয়ে প্রতিস্থাপিত। Reading Space → শেখার মিডিয়া থেকে বই পড়ার অভ্যাস, PDF upload এবং comment/rating-এর তিনটি slide video; library introduction, original short story ও reading reflection-এর তিনটি audio পাওয়া যায়। বাংলা narration কৃত্রিম Piya voice; credit-এ স্পষ্টভাবে লেখা। নতুন APK প্রয়োজন নেই; screen ছেড়ে আবার খুললে DB list reload হয়। ভিডিও ৫৩–৫৬ সেকেন্ড, অডিও ৩৬–৪২ সেকেন্ড; প্রতিটি ১ MB-এর কম।
+
+ম্যামকে বিষয়সংশ্লিষ্ট উদাহরণ দেখাতে “বই পড়ার অভ্যাস: ছোট শুরু, নিয়মিত পড়া” ভিডিও এবং “ছোট গল্প পাঠ: জানালার পাশের আসন” অডিও চালান। Browser cloud playback/seek পাস; Android ফোনে একবার চালিয়ে দেখা বাকি।

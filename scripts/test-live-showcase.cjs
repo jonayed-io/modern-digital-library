@@ -86,7 +86,7 @@ async function curlFetch(url,options={}) {
  const gql=await request(a.token,'/functions/v1/library-graphql',{query:'{ books(page:0){ items{id title likes} total page } readingSummary { books ratings planned } }'});
  assert.equal(gql.status,200,JSON.stringify(gql.value));assert.equal(gql.value.errors,undefined,JSON.stringify(gql.value));assert.equal(gql.value.data.books.total,catalog.total);assert.equal(gql.value.data.readingSummary.planned,1);
  console.log('PASS deployed standard GraphQL query reads authenticated database');
- const media=await request(a.token,'/rest/v1/library_media?select=*',undefined,'GET');assert.equal(media.status,200);assert.equal(media.value.length,2);
+ const media=await request(a.token,'/rest/v1/library_media?select=*',undefined,'GET');assert.equal(media.status,200);assert.ok(media.value.length>=6);
  for(const row of media.value){const r=await curlFetch(row.source_url,{method:'HEAD'});assert.ok(r.ok,'Media HTTP '+r.status);console.log('PASS external '+row.kind+' URL from database reachable');}
  const ai=await request(a.token,'/functions/v1/reading-assistant',{question:'প্রতিদিন বই পড়ার অভ্যাসের জন্য দুটি সংক্ষিপ্ত পরামর্শ দিন।'});
  if(ai.status===503&&ai.value.code==='ai_setup_required')console.log('PENDING Gemini server key, no fabricated AI answer');

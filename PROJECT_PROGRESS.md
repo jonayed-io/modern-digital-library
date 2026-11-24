@@ -103,3 +103,8 @@ Local checks: 13 backend/security tests and 3 Flutter tests passed; analyzer no 
 Resume point: all currently requested classroom features implemented and checked except literal SAP Crystal Reports, which needs teacher clarification/Windows runtime. Numeric email OTP remains; no phone OTP. APK v0.4.0 built and verified with previous signing certificate. Native update acceptance pending on user's own phone. Detailed 22-item mapping: docs/TEACHER_DEMO.bn.md; evidence: docs/TEST_EVIDENCE.md. Real AI/GraphQL/GSAP Studio/rating/plans tests passed, local build pipeline passed. No GitHub-hosted CI run claimed. Existing code/APKs preserved; backup helper creates source-only ZIP.
 
 Next action: install artifacts/releases/Modern-Digital-Library-v0.4.0-Classroom.apk over old version; open catalog → top Reading Space icon; test media/map/Studio/report share. Resolve whether PDF is accepted instead of Crystal Reports. Do not replace project or restart development.
+
+
+## ২৫ নভেম্বর ২০২৬ — লাইব্রেরির নিজস্ব বাংলা মিডিয়া
+
+User requested all media setup. Created and uploaded 3 Bengali narrated slide videos + 3 Bengali audio lessons/story; replaced unrelated seeded media through idempotent migration and preserved existing user data. v0.4.0 reads new rows without APK update. Local decode and browser cloud play/pause/seek for all six passed; 15 backend tests pass. Next user action: leave/reopen শেখার মিডিয়া on phone, play reading-habit video and window-seat story audio. Source assets/transcripts: output/media; scripts/media contains reproducible creation/upload/check tools. Native phone acceptance still needed.
