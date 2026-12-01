@@ -104,3 +104,12 @@ Created three original Bengali narrated slide videos and three original Bengali 
 Public bucket library-learning-media holds only original, non-sensitive learning content. Private library-files/library-images buckets and their policies unchanged. Privileged upload uses server credentials from ignored local files, passed only on curl stdin. Prior media rows backed up in .local/media-before-20261125.json. Idempotent 202611250001_library_learning_media.sql replaces exactly the two known seeded URLs while preserving those row IDs and any user-added media; adds four further entries. Migration passed local SQL tests before hosted apply. Total 15 backend tests pass including idempotence, verified-read and client-write denial.
 
 Hosted acceptance used a temporary verified Firebase account to fetch the real library_media table, then clean headless Chrome loaded all six cloud media URLs. Each passed metadata/duration, play, pause and seek; video frames decoded. Unrelated Butterfly/SoundHelix entries no longer present. Synthetic Firebase test account removed. Evidence: library-media-cloud.json and library-media-playback.log. Android ExoPlayer real-phone playback remains user acceptance; no emulator launched. No Flutter code changed and no APK rebuild needed for this database-driven content update.
+
+
+## 2026-12-01 — Catalog cover images and overflow repair, v0.4.1+5
+
+CatalogCard now loads uploaded private cover images using signed URLs; books without covers or failed signing/image downloads fall back to original category-specific vector artwork. Card uses an adaptive Row/Column and wrapped metadata rather than height-constrained ListTile leading content. Legacy BookCover scales within short constraints. No book/user data changed.
+
+15 backend tests and 10 Flutter tests passed; analysis no issues. New regression tests cover 320px width and 1x/1.5x/2x text scaling, long title/author, tap navigation, signing failure and compact BookCover overflow. Actual Flutter preview rendered and visually inspected at artifacts/catalog-covers-preview.png (illustrative sample rows, not a live database screenshot). Local check/build pipeline passed.
+
+APK artifacts/releases/Modern-Digital-Library-v0.4.1-Covers.apk built with versionCode 5, min API24. Signature verified and matches v0.4.0 certificate SHA256 b6deb10f3bd10388ca0b9de125345f1a70c6849d42ade1867527f3bd2870b59e. Server-credential and complete PEM payload scan passed. SHA256 file saved; old APK retained. Phone installation/real uploaded-cover display acceptance remains user verification.

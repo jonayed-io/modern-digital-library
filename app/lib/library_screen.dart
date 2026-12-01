@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'core/supabase_data.dart';
-import 'core/design.dart';
+import 'core/catalog_card.dart';
 import 'showcase_screen.dart';
 
 const categories = [
@@ -170,35 +170,19 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             itemCount: items.length,
                             itemBuilder: (context, i) {
                               final b = items[i];
-                              return Card(
-                                margin: const EdgeInsets.only(bottom: 12),
-                                child: ListTile(
-                                  contentPadding: const EdgeInsets.all(16),
-                                  leading: BookCover(
-                                    title: b['title'],
-                                    category: b['category'],
-                                  ),
-                                  title: Text(
-                                    b['title'],
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
+                              return CatalogCard(
+                                book: b,
+                                loadCover: (path) =>
+                                    data.signedUrl('library-images', path),
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => BookScreen(book: b),
                                     ),
-                                  ),
-                                  subtitle: Text(
-                                    '${b['author']} • ${b['category']}\n👍 ${b['likes']}   👎 ${b['dislikes']}',
-                                  ),
-                                  isThreeLine: true,
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () async {
-                                    await Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) => BookScreen(book: b),
-                                      ),
-                                    );
-                                    if (mounted) setState(reload);
-                                  },
-                                ),
+                                  );
+                                  if (mounted) setState(reload);
+                                },
                               );
                             },
                           ),

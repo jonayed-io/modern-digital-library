@@ -108,3 +108,8 @@ Next action: install artifacts/releases/Modern-Digital-Library-v0.4.0-Classroom.
 ## ২৫ নভেম্বর ২০২৬ — লাইব্রেরির নিজস্ব বাংলা মিডিয়া
 
 User requested all media setup. Created and uploaded 3 Bengali narrated slide videos + 3 Bengali audio lessons/story; replaced unrelated seeded media through idempotent migration and preserved existing user data. v0.4.0 reads new rows without APK update. Local decode and browser cloud play/pause/seek for all six passed; 15 backend tests pass. Next user action: leave/reopen শেখার মিডিয়া on phone, play reading-habit video and window-seat story audio. Source assets/transcripts: output/media; scripts/media contains reproducible creation/upload/check tools. Native phone acceptance still needed.
+
+
+## ১ ডিসেম্বর ২০২৬ — ছবিসহ catalog v0.4.1
+
+User screenshot showed generic book icons and Bottom overflow by 2 pixels. Catalog now uses a flexible custom card with 76×108 cover area. Existing private uploaded cover_path resolves through signed library-images URL; absent/failed cover uses original category-specific vector illustration, not a claimed publisher cover. Long title/author and larger text wrap without fixed ListTile height. Legacy compact BookCover scales to fit constrained height. No cloud book data changed. v0.4.1+5 update uses existing signing key. Backend 15 tests and Flutter 10 tests passed, analyzer no issues. New tests cover 320px screen at 1x/1.5x/2x text, navigation, cover-signing failure and old compact-cover overflow.

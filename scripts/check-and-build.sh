@@ -8,6 +8,6 @@ cd "$root/web-demo"
 npm run build
 cd "$root/app"
 flutter_bin="${FLUTTER_BIN:-$root/.tools/flutter/bin/flutter}"
-"$flutter_bin" analyze --no-pub
-"$flutter_bin" test --no-pub
-"$flutter_bin" build apk --debug --dart-define-from-file=config/firebase.android.json
+"$flutter_bin" --no-version-check analyze --no-pub
+"$flutter_bin" --no-version-check test --no-pub
+"$flutter_bin" --no-version-check build apk --debug --dart-define-from-file=config/firebase.android.json
