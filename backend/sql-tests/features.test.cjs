@@ -13,7 +13,7 @@ before(async () => {
  alter table storage.objects enable row level security; grant usage on schema storage to authenticated;
  grant select,insert on storage.objects to authenticated;
  create publication supabase_realtime;`);
- for (const name of ['202611090001_library_foundation.sql','202611220001_library_demo_features.sql','202611230002_showcase_features.sql','202611250001_library_learning_media.sql'])
+ for (const name of ['202611090001_library_foundation.sql','202611220001_library_demo_features.sql','202611230002_showcase_features.sql','202611250001_library_learning_media.sql','202612010001_extra_book_categories.sql'])
    await db.exec(fs.readFileSync('../../supabase/migrations/'+name,'utf8'));
 });
 after(async()=>db?.close());
@@ -72,4 +72,17 @@ test('library media migration is idempotent, relevant, verified-read and admin-w
  assert.ok(rows.every(r=>r.source_url.includes('/library-learning-media/v1/')));
  assert.equal((await user('alice',()=>db.query('select * from library_media'),false)).rows.length,0);
  await assert.rejects(user('alice',()=>db.query("insert into library_media(title,kind,source_url,credit) values('forged','audio','https://example.invalid/a.mp3','test')")));
+});
+
+test('four new book categories publish and filter, unknown categories remain denied',async()=>{
+ await user('categorytester',()=>rpc('library_initialize_account'));
+ await user('categorytester',()=>rpc('library_claim_username',['category_tester']));
+ for(const category of ['Islamic','Grammar','Health','Education']){
+  const name='categorytester/'+category.toLowerCase()+'.pdf';
+  await db.query("insert into storage.objects(bucket_id,name) values('library-files',$1)",[name]);
+  const id=(await user('categorytester',()=>rpc('library_publish_book',['Test '+category,'Author',category,'Category test',name,null]))).rows[0].result;
+  const page=(await user('categorytester',()=>rpc('library_list_books',[0,category,'']))).rows[0].result;
+  assert.ok(page.items.some(b=>b.id===id));assert.ok(page.items.every(b=>b.category===category));
+ }
+ await assert.rejects(user('categorytester',()=>rpc('library_publish_book',['Unknown','Author','Unknown','test','categorytester/islamic.pdf',null])));
 });

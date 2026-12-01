@@ -167,6 +167,10 @@ class CategoryArt extends CustomPainter {
     canvas.scale(size.width / 76, size.height / 108);
     final colors = {
       'Literature': const Color(0xff695477),
+      'Islamic': const Color(0xff23715c),
+      'Grammar': const Color(0xff3c6092),
+      'Health': const Color(0xffa35367),
+      'Education': const Color(0xff8c6b32),
       'Science': const Color(0xff245d70),
       'Technology': const Color(0xff325f5a),
       'History': const Color(0xff985947),
@@ -184,7 +188,58 @@ class CategoryArt extends CustomPainter {
       Paint()..color = Colors.white.withValues(alpha: .05),
     );
     final gold = Paint()..color = const Color(0xffefd6a0);
-    if (category == 'Science') {
+    if (category == 'Islamic') {
+      canvas.drawCircle(const Offset(36, 35), 19, gold);
+      canvas.drawCircle(const Offset(44, 29), 17, Paint()..color = base);
+      canvas.drawCircle(const Offset(56, 43), 3, gold);
+    } else if (category == 'Health') {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          const Rect.fromLTWH(31, 16, 14, 42),
+          const Radius.circular(3),
+        ),
+        gold,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          const Rect.fromLTWH(17, 30, 42, 14),
+          const Radius.circular(3),
+        ),
+        gold,
+      );
+    } else if (category == 'Grammar') {
+      final text = TextPainter(
+        text: const TextSpan(
+          text: 'Aa',
+          style: TextStyle(
+            fontSize: 32,
+            fontWeight: FontWeight.bold,
+            color: Color(0xffefd6a0),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      text.paint(canvas, Offset((76 - text.width) / 2, 16));
+      canvas.drawLine(
+        const Offset(20, 57),
+        const Offset(56, 57),
+        gold..strokeWidth = 2,
+      );
+    } else if (category == 'Education') {
+      final cap = Path()
+        ..moveTo(9, 30)
+        ..lineTo(38, 15)
+        ..lineTo(67, 30)
+        ..lineTo(38, 45)
+        ..close();
+      canvas.drawPath(cap, gold);
+      canvas.drawRect(const Rect.fromLTWH(23, 42, 30, 10), gold);
+      canvas.drawLine(
+        const Offset(64, 31),
+        const Offset(64, 55),
+        gold..strokeWidth = 2,
+      );
+    } else if (category == 'Science') {
       canvas.drawCircle(const Offset(38, 36), 5, gold);
       for (final angle in [0.0, 1.05, -1.05]) {
         canvas.save();

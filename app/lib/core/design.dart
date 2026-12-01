@@ -269,6 +269,10 @@ class BookCover extends StatelessWidget {
       'Technology': const Color(0xff72593d),
       'History': const Color(0xff8a5044),
       'Literature': const Color(0xff695577),
+      'Islamic': const Color(0xff23715c),
+      'Grammar': const Color(0xff3c6092),
+      'Health': const Color(0xffa35367),
+      'Education': const Color(0xff8c6b32),
     };
     return Container(
       width: width,

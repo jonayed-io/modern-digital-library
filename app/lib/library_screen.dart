@@ -15,6 +15,10 @@ const categories = [
   'Science',
   'Technology',
   'History',
+  'Islamic',
+  'Grammar',
+  'Health',
+  'Education',
 ];
 
 class LibraryScreen extends StatefulWidget {
