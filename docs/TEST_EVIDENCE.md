@@ -113,3 +113,10 @@ CatalogCard now loads uploaded private cover images using signed URLs; books wit
 15 backend tests and 10 Flutter tests passed; analysis no issues. New regression tests cover 320px width and 1x/1.5x/2x text scaling, long title/author, tap navigation, signing failure and compact BookCover overflow. Actual Flutter preview rendered and visually inspected at artifacts/catalog-covers-preview.png (illustrative sample rows, not a live database screenshot). Local check/build pipeline passed.
 
 APK artifacts/releases/Modern-Digital-Library-v0.4.1-Covers.apk built with versionCode 5, min API24. Signature verified and matches v0.4.0 certificate SHA256 b6deb10f3bd10388ca0b9de125345f1a70c6849d42ade1867527f3bd2870b59e. Server-credential and complete PEM payload scan passed. SHA256 file saved; old APK retained. Phone installation/real uploaded-cover display acceptance remains user verification.
+
+
+## 2026-12-01 — v0.4.2 visual refinement
+
+Shared theme/ReadingHero and FeatureHub card layout refreshed. Wide normal-text screens use two columns; small width or text scaling above 1.3 uses a single column. Catalog gains a clear search heading and consistent themed fields. Actual Flutter widget previews at artifacts/reading-space-preview.png and prediction-preview.png rendered and inspected; these are renderer previews, not phone screenshots.
+
+Existing 15 backend and 10 Flutter tests passed via interface-refresh-pipeline.log, analyzer no issues. Additional interface_layout_test.dart passed 2 tests at 320×800, 1.5x/2x text scaling, verifying no overflow and access to the final AI feature card. APK versionName0.4.2/versionCode6/minAPI24 built; signature matches prior classroom updates. Known admin/server credential and complete PEM payload scans passed. Delivery APK and SHA256 beside prior releases. No database migration or user data change. Real phone installation check remains user acceptance.

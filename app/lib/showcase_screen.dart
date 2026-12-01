@@ -79,30 +79,93 @@ class FeatureHub extends StatelessWidget {
             subtitle: 'পরিকল্পনা, মিডিয়া ও শেখার নতুন উপায়।',
           ),
           const SizedBox(height: 24),
-          for (final card in cards)
-            Card(
-              margin: const EdgeInsets.only(bottom: 12),
-              child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 12,
-                ),
-                leading: CircleAvatar(
-                  backgroundColor: const Color(0xffedf2e9),
-                  child: Icon(card.icon, color: LibraryDesign.ink),
-                ),
-                title: Text(
-                  card.title,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                subtitle: Text(card.subtitle),
-                trailing: const Icon(Icons.arrow_forward_ios, size: 15),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => card.screen),
-                ),
-              ),
-            ),
+          Text(
+            'আপনার প্রয়োজন, এক জায়গায়',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'পড়ার পরিকল্পনা থেকে শেখার নতুন উপায়',
+            style: TextStyle(color: Color(0xff697e72), fontSize: 13),
+          ),
+          const SizedBox(height: 18),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final two =
+                  constraints.maxWidth >= 330 &&
+                  MediaQuery.textScalerOf(context).scale(1) <= 1.3;
+              final width = two
+                  ? (constraints.maxWidth - 12) / 2
+                  : constraints.maxWidth;
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final card in cards)
+                    SizedBox(
+                      width: width,
+                      child: Card(
+                        margin: EdgeInsets.zero,
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => card.screen),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(18),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(11),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xffeaf2ea),
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                      child: Icon(
+                                        card.icon,
+                                        color: LibraryDesign.ink,
+                                        size: 24,
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    const Icon(
+                                      Icons.north_east,
+                                      size: 16,
+                                      color: Color(0xff849589),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 20),
+                                Text(
+                                  card.title,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 15,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  card.subtitle,
+                                  style: const TextStyle(
+                                    color: Color(0xff6a7c70),
+                                    fontSize: 12,
+                                    height: 1.5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );

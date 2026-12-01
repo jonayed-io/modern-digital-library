@@ -66,7 +66,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       ],
     ),
     floatingActionButton: FloatingActionButton.extended(
-      icon: const Icon(Icons.upload_file),
+      icon: const Icon(Icons.add_rounded),
       label: const Text('বই যোগ করুন'),
       onPressed: () async {
         final saved = await Navigator.push<bool>(
@@ -87,12 +87,20 @@ class _LibraryScreenState extends State<LibraryScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'আজ কী পড়তে চান?',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              const SizedBox(height: 14),
               TextField(
                 controller: search,
                 decoration: InputDecoration(
                   labelText: 'বই বা লেখক খুঁজুন',
                   prefixIcon: const Icon(Icons.search),
-                  border: const OutlineInputBorder(),
+
                   suffixIcon: IconButton(
                     icon: const Icon(Icons.arrow_forward),
                     onPressed: () => setState(() {
@@ -109,10 +117,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
                 initialValue: 'All',
-                decoration: const InputDecoration(
-                  labelText: 'বিষয়',
-                  border: OutlineInputBorder(),
-                ),
+                decoration: const InputDecoration(labelText: 'বিষয়'),
                 items: ['All', ...categories]
                     .map(
                       (c) => DropdownMenuItem(

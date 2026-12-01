@@ -113,3 +113,8 @@ User requested all media setup. Created and uploaded 3 Bengali narrated slide vi
 ## ১ ডিসেম্বর ২০২৬ — ছবিসহ catalog v0.4.1
 
 User screenshot showed generic book icons and Bottom overflow by 2 pixels. Catalog now uses a flexible custom card with 76×108 cover area. Existing private uploaded cover_path resolves through signed library-images URL; absent/failed cover uses original category-specific vector illustration, not a claimed publisher cover. Long title/author and larger text wrap without fixed ListTile height. Legacy compact BookCover scales to fit constrained height. No cloud book data changed. v0.4.1+5 update uses existing signing key. Backend 15 tests and Flutter 10 tests passed, analyzer no issues. New tests cover 320px screen at 1x/1.5x/2x text, navigation, cover-signing failure and old compact-cover overflow.
+
+
+## ১ ডিসেম্বর — Interface refresh v0.4.2+6
+
+Refined shared green/gold Material theme, original stacked-books vector hero illustration, decorative restrained shapes, consistent borders/chips/buttons and clear catalog search heading. Reading Space uses responsive two-column feature cards, falling back to one column for narrow viewports or large text. Existing routes, JWT/login, uploaded covers and database data preserved. Rendered actual FeatureHub/Prediction previews inspected. Backend 15 + Flutter suite 10 + two additional 320px/1.5x/2x Reading Space accessibility tests passed; analyzer no issues. Local pipeline built APK; existing certificate and server-credential scan verified. Delivery: artifacts/releases/Modern-Digital-Library-v0.4.2-Design.apk. User phone update acceptance pending.
