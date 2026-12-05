@@ -125,3 +125,8 @@ Existing 15 backend and 10 Flutter tests passed via interface-refresh-pipeline.l
 ## 2026-12-01 — Extra book categories
 
 v0.4.3+7 adds Islamic, Grammar, Health, Education consistently to filter/upload UI, DB CHECK and library_publish_book validation. Existing data/permissions unchanged. New isolated SQL fixture test claims a username, publishes and filters each added category, rejects unknown category. 16 backend + 12 Flutter tests passed; analyzer no issues and Android build passed (new-categories-pipeline.log). Category artwork preview rendered/inspected; sample titles in preview are illustrative, not uploaded books. Hosted migration applied and category CHECK read-back confirms all nine values. APK signature matches prior versions and admin/server credential/PEM scan passed. Final APK and SHA256 saved under artifacts/releases/Modern-Digital-Library-v0.4.3-Categories.apk. Real-phone update remains user acceptance.
+
+
+## 2026-12-05 — Upload prerequisite fix
+
+Hosted read-only check confirmed Islamic/new category rules enabled. Last-day aggregate showed 3 book objects and 3 cover objects with no associated username profile, explaining the publish guard after successful storage uploads. Preserved all uploaded objects and profile-required security. Client checks initialized access/profile before any upload, and reports explicit username, rate-limit, storage or connection guidance. Local pipeline:16 backend/12 Flutter tests passed; analyzer no issues; APK0.4.4+8 built and signature verified matching prior release. Credential/PEM scan passed. Real user's retry after choosing a username remains pending; no direct real-book write performed by agent.

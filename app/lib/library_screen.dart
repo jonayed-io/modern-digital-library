@@ -570,6 +570,18 @@ class _UploadBookScreenState extends State<UploadBookScreen> {
       error = null;
     });
     try {
+      final data = LibraryData();
+      await data.initializeAccount();
+      final profile = await data.profile();
+      if (profile == null || (profile['username'] as String? ?? '').isEmpty) {
+        if (mounted) {
+          setState(
+            () => error =
+                'আগে অ্যাকাউন্টের পর্দায় গিয়ে একটি Username সংরক্ষণ করুন। তারপর বই যোগ করুন। আপনার ফাইল এখন upload করা হয়নি।',
+          );
+        }
+        return;
+      }
       final filePath = await upload(file!, false);
       final imagePath = image == null ? null : await upload(image!, true);
       await Supabase.instance.client.rpc(
@@ -584,11 +596,27 @@ class _UploadBookScreenState extends State<UploadBookScreen> {
         },
       );
       if (mounted) Navigator.pop(context, true);
-    } catch (_) {
+    } on PostgrestException catch (e) {
+      if (mounted) {
+        setState(
+          () => error = e.message.contains('username')
+              ? 'আগে অ্যাকাউন্টের পর্দায় গিয়ে Username সংরক্ষণ করুন।'
+              : e.message.contains('limit')
+              ? 'অল্প সময়ে বেশি চেষ্টা হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।'
+              : 'বই প্রকাশ হয়নি (${e.code})। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।',
+        );
+      }
+    } on StorageException catch (e) {
       if (mounted) {
         setState(
           () => error =
-              'Upload/সংরক্ষণ হয়নি। Username, সংযোগ ও ফাইলের ধরন যাচাই করুন।',
+              'ফাইল upload হয়নি (${e.statusCode ?? 'storage'})। বই সর্বোচ্চ 10 MB, ছবি 5 MB। সংযোগ ও ফাইলের ধরন যাচাই করুন।',
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => error = 'সংযোগ বা ফাইল পড়তে সমস্যা হয়েছে। আবার চেষ্টা করুন।',
         );
       }
     } finally {
