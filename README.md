@@ -6,6 +6,50 @@ An Android digital-library application built with Flutter and Dart.
 **Student ID:** 23701054  
 **Documented version:** 0.4.4 (build 8)
 
+## Start here: project review
+
+Welcome to the academic submission of **Modern Digital Library**. This repository contains the Flutter application, database migrations, backend functions, tests and development history.
+
+| Review item | Open |
+|---|---|
+| Final illustrated academic report (33 pages) | [View / download report](docs/submission/Project-Report.pdf) |
+| Main mobile application | [Flutter source](app/lib/) |
+| Database tables, SQL functions and policies | [Database migrations](supabase/migrations/) |
+| Server functions | [Backend source](supabase/functions/) |
+| Recorded tests | [Test evidence](docs/TEST_EVIDENCE.md) |
+| Commit history | [Development commits](https://github.com/jonayed-io/modern-digital-library/commits/main/) |
+
+### Actual Android screenshots
+
+Screenshots supplied by the student document the installed application. Counts and AI responses are snapshots, not fixed application data. The map screenshot shows the embedded university-area map; device GPS was unavailable in that capture.
+
+<table>
+<tr><th>Categories and books</th><th>Book details, rating and comment</th><th>Reading plans</th></tr>
+<tr><td><img src="docs/submission/categories.jpg" width="230" alt="Category list and uploaded covers"></td><td><img src="docs/submission/detail.jpg" width="230" alt="Book details and reader interactions"></td><td><img src="docs/submission/plans.jpg" width="230" alt="Saved reading plans"></td></tr>
+<tr><th>Reading report</th><th>Embedded Google Maps</th><th>Gemini AI assistant</th></tr>
+<tr><td><img src="docs/submission/report.jpg" width="230" alt="Personal activity summary"></td><td><img src="docs/submission/map.jpg" width="230" alt="University of Chittagong map"></td><td><img src="docs/submission/ai.jpg" width="230" alt="Bengali AI reading conversation"></td></tr>
+</table>
+
+### Feature-to-code shortcuts
+
+| Feature | Implementation | Data / backend |
+|---|---|---|
+| Email OTP and login | [OTP client](app/lib/core/email_otp.dart) | [OTP bridge](supabase/functions/email-otp-session/index.ts) |
+| Unique username | [Account screen](app/lib/main.dart) | [Foundation SQL](supabase/migrations/202611090001_library_foundation.sql) |
+| Catalog, forms, pagination and upload | [Library screens](app/lib/library_screen.dart) | [Database client](app/lib/core/supabase_data.dart) |
+| Live comments and reactions | [Book UI](app/lib/library_screen.dart) | [Comments SQL](supabase/migrations/202611220001_library_demo_features.sql), [streams](app/lib/core/supabase_data.dart) |
+| Rating, plans and datepicker | [RatingPanel / BookSchedule](app/lib/showcase_screen.dart) | [Rating and plan SQL](supabase/migrations/202611230002_showcase_features.sql) |
+| Embedded media and Google Maps | [MediaPlayerScreen / LibraryMapScreen](app/lib/showcase_screen.dart) | [Media table](supabase/migrations/202611230002_showcase_features.sql) |
+| Offline ML | [Dart classifier](app/lib/core/book_classifier.dart) | [Training script](scripts/train-book-classifier.py), [dataset](ml/book_category_dataset.json) |
+| Tailwind and GSAP | [Studio JavaScript](web-demo/src/main.js), [CSS](web-demo/src/style.css) | [Summary SQL](supabase/migrations/202611230002_showcase_features.sql) |
+| GraphQL | [Flutter screen](app/lib/showcase_screen.dart) | [GraphQL server](supabase/functions/library-graphql/index.ts) |
+| REST / RPC and JWT | [API client](app/lib/core/supabase_data.dart) | [Server identity verification](supabase/functions/_shared/firebase-session.ts) |
+| PDF summary | [ReportScreen](app/lib/showcase_screen.dart) | [Summary SQL](supabase/migrations/202611230002_showcase_features.sql) |
+| Generative AI | [AssistantScreen](app/lib/showcase_screen.dart) | [Gemini backend](supabase/functions/reading-assistant/index.ts) |
+| Build pipeline | [Build script](scripts/check-and-build.sh) | [Workflow configuration](.github/workflows/android.yml) |
+
+**Viewing vs running:** browsing this public repository requires no login. The native Android application does not run inside the GitHub page. Running it requires an Android installation or a configured development environment. Live database rows, private book files and server secrets are not exposed by the repository.
+
 ## Features
 
 - Email OTP login bridged to Firebase Authentication and JWT-protected APIs.
