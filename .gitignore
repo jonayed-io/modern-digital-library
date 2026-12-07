@@ -32,3 +32,9 @@ web-demo/.env*
 
 .DS_Store
 supabase/.temp/
+
+# Local report drafts, downloaded documents and publishing bundles
+/tmp/
+/Lab_report/
+/output/pdf/
+/artifacts/submission/
