@@ -6,6 +6,22 @@ An Android digital-library application built with Flutter and Dart.
 **Student ID:** 23701054  
 **Documented version:** 0.4.4 (build 8)
 
+## Download and demonstrate the Android app
+
+**[Download Android APK](https://github.com/jonayed-io/modern-digital-library/releases/download/v0.4.4/Modern-Digital-Library-v0.4.4-Upload-Fix.apk)** · **[Release details and checksum](https://github.com/jonayed-io/modern-digital-library/releases/tag/v0.4.4)** · **[Read the illustrated report](docs/submission/Project-Report.pdf)**
+
+1. Open the APK download link on an **Android 7.0+ phone** (approximately 180 MB). iPhone and desktop browsers cannot install this Android APK.
+2. Open the downloaded file and, if Android asks, allow installation from that browser/file manager for this installation. This is a debug-signed academic build, so it is not a Play Store download.
+3. Open **Modern Digital Library**, enter an email you control, request the OTP and enter the code received in that inbox. Do not share the code.
+4. Open the library to browse published books. Claim an available username before publishing your own permitted book file.
+5. Open a book for comments, reactions, rating and a reading goal. Open Reading Space for media, maps, local prediction, Studio, reports, GraphQL and AI.
+
+Cloud features need internet and an active backend. OTP delivery can take time; check spam and observe resend limits. AI availability depends on provider quota. Location requires device services and permission. The offline classifier runs on the phone. Private user data stays account-specific. An existing installation with the same signature can be updated without uninstalling.
+
+### Suggested review route
+
+**Screenshots below → final report → feature-to-code table → database migrations → commit history → Android download.** No GitHub account is needed to browse the public source. An app account/email OTP is needed for protected live features. This repository does not distribute server credentials or give dashboard access.
+
 ## Start here: project review
 
 Welcome to the academic submission of **Modern Digital Library**. This repository contains the Flutter application, database migrations, backend functions, tests and development history.
